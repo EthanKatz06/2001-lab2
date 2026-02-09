@@ -6,6 +6,8 @@ void Robot::InitializeRobot(void)
     Serial.println("Robot Initialized.");
     pinMode(13, OUTPUT);
     digitalWrite(13, LOW);
+    Pose init(20.0, 20.0, 0);
+    SetDestination(init);
 
     /**
      * TODO: Set pin 13 HIGH when navigating and LOW when destination is reached.

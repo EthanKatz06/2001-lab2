@@ -8,7 +8,7 @@ void TeleplotPrint(const char* var, float value);
  */
 struct Pose
 {
-    float x = 5;
+    float x = 0;
     float y = 0;
     float theta = 0;
 

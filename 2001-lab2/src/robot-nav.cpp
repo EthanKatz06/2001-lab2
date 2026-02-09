@@ -61,6 +61,7 @@ bool Robot::CheckReachedDestination(void)
     float dx = destPose.x - currPose.x;
     float dy = destPose.y - currPose.y;
     float distance = sqrt(dx*dx + dy*dy);
+    //if (destPose.x - currPose.x < 3.0 && destPose.y - currPose.y < 3.0){}
     if(distance < 10.0)
     {
         retVal = true;
@@ -76,15 +77,44 @@ void Robot::DriveToPoint(void)
         /**
          * TODO: Add your Inverse Kinematics algorithm here. 
          */
-        float theta_rad = atan2(destPose.y - currPose.y, destPose.x - currPose.x);
-        float dtheta = theta_rad - currPose.theta * M_PI / 180.0;
-        dtheta = fmod(dtheta + M_PI, 2 * M_PI) - M_PI;
-        float error_dist = sqrt(pow(destPose.x - currPose.x, 2) + pow(destPose.y - currPose.y, 2));
-        float error_theta = atan2(currPose.theta - destPose.theta, 0) - theta_rad;
+        
+        
         float dx = destPose.x - currPose.x;
         float dy = destPose.y - currPose.y; 
+        // float theta_rad = atan2(destPose.y - currPose.y, destPose.x - currPose.x);
+        // float dtheta = theta_rad - currPose.theta * M_PI / 180.0;
+        // dtheta = fmod(dtheta + M_PI, 2 * M_PI) - M_PI;
+        // float error_dist = sqrt(pow(destPose.x - currPose.x, 2) + pow(destPose.y - currPose.y, 2));
+        // float error_theta = atan2(currPose.theta - destPose.theta, 0) - theta_rad;
         
-        
+        float dist = sqrtf(dx*dx + dy*dy);
+        float goalHeading = atan2f(dy, dx);
+        float headingError = goalHeading - currPose.theta;
+
+
+
+        float kp_dist = 5;
+        float kp_ang = 50;
+
+        float v = dist * kp_dist;
+        float omega = 4 * headingError;
+
+        float vR = v + omega;
+        float vL = v - omega;
+        if (vL > 200){
+            vL = 200;
+        }
+        if (vR >200){
+            vL = 200;
+        }
+        if (vL < -200){
+            vL = -200;
+        }
+        if (vR < -200){
+            vL = -200;
+        }
+        chassis.SetMotorEfforts(vL, vR);
+
 
         // Print useful stuff here.
         /**
